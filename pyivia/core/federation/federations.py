@@ -210,7 +210,7 @@ class Federations(object):
         configuration = DataObject()
         configuration.add_value_not_empty("identityMapping", identityMapping.data)
         configuration.add_value_not_empty("attributeMapping", attributeMapping.data)
-        configuration.add_value_not_empty("advancedConfiguration", advConfig.data)
+        configuration.add_value_not_empty("advanceConfiguration", advConfig.data)
         configuration.add_value_string("redirectUriPrefix", redirect_uri_prefix)
         configuration.add_value_not_empty("responseTypes", response_types_supported)
 
@@ -1449,7 +1449,7 @@ class Federations9040(Federations):
         configuration = DataObject()
         configuration.add_value_not_empty("identityMapping", identityMapping.data)
         configuration.add_value_not_empty("attributeMapping", attributeMapping.data)
-        configuration.add_value_not_empty("advancedConfiguration", advConfig.data)
+        configuration.add_value_not_empty("advanceConfiguration", advConfig.data)
         configuration.add_value_string("redirectUriPrefix", redirect_uri_prefix)
         configuration.add_value_not_empty("responseTypes", response_types_supported)
 
