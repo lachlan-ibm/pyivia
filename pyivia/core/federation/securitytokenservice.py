@@ -328,9 +328,9 @@ class SecurityTokenService(object):
                             Web service
             applies_to_service_name (:obj:`str`, optional): The local part of a qualified name for the scope Web service.
             self_properties (:obj:`list` of :obj:`dict`): The self properties for all modules within the STS Chain Template 
-                            referenced in the STS Chain. A property has the format `{"name":"STS Property","value":["demo","values"]}`
+                            referenced in the STS Chain. A property has the format ``{"name":"sts.property","value":["demo value"]}``
             partner_properties (:obj:`list` of :obj:`dict`): The partner properties for all modules within the STS Chain Template 
-                            referenced in the STS Chain. A property has the format `{"name":"STS Property","value":["demo","values"]}`
+                            referenced in the STS Chain. A property has the format ``{"name":"sts.property","value":["demo value"]}``
             attribute_sources (:obj:`list` of :obj:`dict`): Attribute mapping to be applied to subjects when evaluating the chain.
                                                             Each source should be a dictonary of the mapping from 
                                                             ``Attribute Source ID`` to ``claim_name``.
@@ -481,9 +481,9 @@ class SecurityTokenService(object):
                             Web service
             applies_to_service_name (:obj:`str`, optional): The local part of a qualified name for the scope Web service.
             self_properties (:obj:`list` of :obj:`dict`): The self properties for all modules within the STS Chain Template 
-                            referenced in the STS Chain. A property has the format ``{"name":"STS Property","value":["demo value"]}``
+                            referenced in the STS Chain. A property has the format ``{"name":"sts.property","value":["demo value"]}``
             partner_properties (:obj:`list` of :obj:`dict`): The partner properties for all modules within the STS Chain Template 
-                            referenced in the STS Chain. A property has the format ``{"name":"STS Property","value":["demo value"]}``
+                            referenced in the STS Chain. A property has the format ``{"name":"sts.property","value":["demo value"]}``
             attribute_sources (:obj:`list` of :obj:`dict`): Attribute mapping to be applied to subjects when evaluating the chain.
                                                             Each source should be a dictonary of the mapping from 
                                                             ``Attribute Source ID`` to ``claim_name``.
