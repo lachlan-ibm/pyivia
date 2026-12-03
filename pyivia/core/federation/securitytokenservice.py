@@ -390,7 +390,7 @@ class SecurityTokenService(object):
         properties.add_value_not_empty("self", self_properties)
         properties.add_value_not_empty("partner", partner_properties)
         if attribute_sources:
-            properties.add_value("attributeMapping", attribute_sources)
+            properties.add_value("attributeMapping", {"map": attribute_sources})
         data.add_value("properties", properties.data)
 
         response = self._client.post_json(STS_CHAINS, data.data)
@@ -537,14 +537,14 @@ class SecurityTokenService(object):
         data.add_value_boolean("validateRequests", validate_requests)
         data.add_value_not_empty("validationKey", validKey.data)
         data.add_value_boolean("signResponses", sign_responses)
-        data.add_value_string("signatureKey", signKey.data)
+        data.add_value_not_empty("signatureKey", signKey.data)
         data.add_value_boolean("sendValidationConfirmation", send_validation_confirmation)
 
         properties = DataObject()
         properties.add_value_not_empty("self", self_properties)
         properties.add_value_not_empty("partner", partner_properties)
         if attribute_sources:
-            properties.add_value("attributeMapping", attribute_sources)
+            properties.add_value("attributeMapping", {"map": attribute_sources})
         data.add_value("properties", properties.data)
 
         endpoint = "{}/{}".format(STS_CHAINS, chain_id)
