@@ -230,6 +230,8 @@ class APIProtection(object):
             enc_enabled (bool, optional): Is encryption enabled for this definition.
             enc_alg (:obj:`str`, optional): The key agreement algorithm for encryption.
             enc_enc (:obj:`str`, optional): The encryption algorithm.
+            dynamic_clients (bool, optional): Enable dynamic client registration for this definition.
+            issue_secret (bool, optional): Issue a client secret for dynamically registered clients. Only valid if ``dynamic_clients`` is true.
             access_policy_id (int, optional): The id of access policy assigned to this definition.
             attribute_sources (:obj:`list`, optional): List of attribute sources for OIDC.
             hash_secrets (bool, optional): Whether or not to use a one way hash on the client secret before storing. 
@@ -449,7 +451,7 @@ class APIProtection9040(APIProtection):
             issue_refresh_token=None, enforce_single_access_token_per_grant=None,
             enable_multiple_refresh_tokens_for_fault_tolerance=None, pin_policy_enabled=None, grant_types=None,
             oidc_enabled=False, iss=None, poc=None, lifetime=None, alg=None, db=None, cert=None, enc_enabled=False, enc_alg=None, enc_enc=None, 
-            access_policy_id=None, attribute_sources=[]):
+            dynamic_clients=None, issue_secret=None, access_policy_id=None, attribute_sources=[]):
 
         data = DataObject()
         data.add_value_string("name", name)
@@ -494,6 +496,8 @@ class APIProtection9040(APIProtection):
                 enc_data.add_value("enc",enc_enc)
                 oidc.add_value("enc",enc_data.data)
             oidc.add_value_not_empty("attributeSources", attribute_sources)
+            oidc.add_value_boolean("dynamicClients", dynamic_clients)
+            oidc.add_value_boolean("issueSecret", issue_secret)
             data.add_value("oidc", oidc.data)
         
         response = self._client.post_json(DEFINITIONS, data.data)
@@ -568,9 +572,9 @@ class APIProtection11030(APIProtection10030):
             max_authorization_grant_lifetime=None, pin_length=None, enforce_single_use_authorization_grant=None,
             issue_refresh_token=None, enforce_single_access_token_per_grant=None,
             enable_multiple_refresh_tokens_for_fault_tolerance=None, pin_policy_enabled=None, grant_types=None,
-            oidc_enabled=False, iss=None, poc=None, lifetime=None, alg=None, db=None, cert=None, enc_enabled=False, enc_alg=None, enc_enc=None, 
-            access_policy_id=None, attribute_sources=[], definition_id=None, hash_secrets=None, max_active_secrets=None,
-            min_secret_len=None):
+            oidc_enabled=False, iss=None, poc=None, lifetime=None, alg=None, db=None, cert=None, enc_enabled=False, 
+            enc_alg=None, enc_enc=None, dynamic_clients=None, issue_secret=None, access_policy_id=None, attribute_sources=[], 
+            definition_id=None, hash_secrets=None, max_active_secrets=None, min_secret_len=None):
 
         data = DataObject()
         data.add_value_string("name", name)
@@ -619,6 +623,8 @@ class APIProtection11030(APIProtection10030):
                 enc_data.add_value("enc",enc_enc)
                 oidc.add_value("enc",enc_data.data)
             oidc.add_value_not_empty("attributeSources", attribute_sources)
+            oidc.add_value_boolean("dynamicClients", dynamic_clients)
+            oidc.add_value_boolean("issueSecret", issue_secret)
             data.add_value("oidc", oidc.data)
         
         response = self._client.post_json(DEFINITIONS, data.data)

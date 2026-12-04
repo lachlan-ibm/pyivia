@@ -8,11 +8,17 @@ from pyivia.util.model import DataObject, Response
 from pyivia.util.restclient import RESTClient
 
 logger = logging.getLogger(__name__)
-
-KERBEROS_CONFIG = "/wga/kerberos/config"
-KERBEROS_KEYTAB = "/wga/kerberos/keytab"
+WGA_KERBEROS = "/wga/kerberos"
+WGA_KERBEROS_CONFIG = WGA_KERBEROS + "/config"
+WGA_KERBEROS_KEYTAB = WGA_KERBEROS + "/keytab"
+ISAM_KERBEROS = "/isam/kerberos"
+ISAM_KERBEROS_CONFIG = ISAM_KERBEROS + "/config"
+ISAM_KERBEROS_KEYTAB = ISAM_KERBEROS + "/keytab"
 
 class Kerberos(object):
+
+    KERBEROS_CONFIG = WGA_KERBEROS_CONFIG
+    KERBEROS_KEYTAB = WGA_KERBEROS_KEYTAB
 
     def __init__(self, base_url, username, password):
         super(Kerberos, self).__init__()
@@ -42,8 +48,7 @@ class Kerberos(object):
         data.add_value_not_empty("subsection", subsection)
         data.add_value_string("value", value)
 
-        endpoint = KERBEROS_CONFIG + "/{}".format(section_id)
-        response = self._client.post_json(endpoint, data.data)
+        response = self._client.post_json(f"{self.KERBEROS_CONFIG}/{section_id}", data.data)
         response.success = response.status_code == 200
 
         return response
@@ -64,19 +69,22 @@ class Kerberos(object):
         data = DataObject()
         data.add_value_string("value", value)
 
-        endpoint = KERBEROS_CONFIG + "/{}".format(section_id)
-        response = self._client.put_json(endpoint, data.data)
+        response = self._client.put_json(f"{self.KERBEROS_CONFIG}/{section_id}", data.data)
         response.success = response.status_code == 200
 
         return response
 
 
-    def get(self, section_id=None):
+    def get(self, section_id=None, recursive='yes', include_values='yes'):
         '''
         Get a kerberos configuration property
 
         Args:
-            section_id (:obj:`str`): The name of the section/subsection where the new subsection/property will be created.
+            section_id (:obj:`str`): The name of the section/subsection to get properties for.
+            recursive: (:obj:`str`, optional): Include sub-sections in the response properties. Valid values are ``yes`` 
+                                                or ``no``. Default is ``yes``.
+            include_values (:obj:`str`): Include the property values in the response.  Valid values are ``yes`` 
+                                            or ``no``. Default is ``yes``.
 
         Returns:
             :obj:`~requests.Response`: The response from verify identity access. 
@@ -86,8 +94,8 @@ class Kerberos(object):
             If the request is successful the kerberos property is returned as JSON and can be accessed from
             the response.json attribute.
         '''
-        endpoint = KERBEROS_CONFIG + "/{}".format(section_id)
-        response = self._client.get_json(endpoint)
+        query = {"recursive": recursive, "include_values": include_values}
+        response = self._client.get_json(f"{self.KERBEROS_CONFIG}/{section_id}", parameters=query)
         response.success = response.status_code == 200
 
         return response
@@ -105,8 +113,7 @@ class Kerberos(object):
 
             Success can be checked by examining the response.success boolean attribute.
         '''
-        endpoint = KERBEROS_CONFIG = "/{}".format(section_id)
-        response = self._client.delete_json(endpoint)
+        response = self._client.delete_json(f"{self.KERBEROS_CONFIG}/{section_id}")
         response.success = response.status_code == 200
 
         return response
@@ -160,7 +167,7 @@ class Kerberos(object):
             with open(keytab_file, 'rb') as contents:
                 files = {"keytab_file": contents}
 
-                response = self._client.post_file(KERBEROS_KEYTAB, files=files)
+                response = self._client.post_file(self.KERBEROS_KEYTAB, files=files)
                 response.success = response.status_code == 200
         except IOError as e:
             logger.error(e)
@@ -181,8 +188,7 @@ class Kerberos(object):
 
             Success can be checked by examining the response.success boolean attribute
         '''
-        endpoint = KERBEROS_KEYTAB + "/{}".format(keytab_id)
-        response = self._client.delete_json(endpoint)
+        response = self._client.delete_json(f"{self.KERBEROS_KEYTAB}/{keytab_id}")
         response.success = response.status_code == 200
 
         return response
@@ -208,7 +214,7 @@ class Kerberos(object):
         data.add_value_string("new_name", new_name)
         data.add_value_not_empty("keytab_files", keytab_files)
 
-        response = self._client.put_json(KERBEROS_KEYTAB, data.data)
+        response = self._client.put_json(self.KERBEROS_KEYTAB, data.data)
         response.success = response.status_code == 200
 
         return response
@@ -226,18 +232,40 @@ class Kerberos(object):
             If the request is successful the keytab files are returned as JSON and can be accessed from
             the response.json attribute
         '''
-        response = self._client.get_json(KERBEROS_KEYTAB)
+        response = self._client.get_json(self.KERBEROS_KEYTAB)
         response.success = response.status_code == 200
 
         return response
 
 
     def verify_keytab(self, keytab_id=None, name=None):
+        '''
+        Attempt to authenticate to the key distribution center (KDC) with the 
+        given SPN and keytab file.
+
+        Args:
+            keytab_id (:obj:`str`): Id of the Kerberos Keytab file to test authentication with.
+            name (:obj:`str`): Server Principal Name (SPN) associated with the keytab file.
+
+        Returns:
+            :obj:`~requests.Response`: The response from verify identity access. 
+
+            Success can be checked by examining the response.success boolean attribute
+
+        '''
         data = DataObject()
         data.add_value_string("name", name)
 
-        endpoint = KERBEROS_KEYTAB + "/{}".format(keytab_id)
-        response = self._client.put_json(endpoint, data.data)
+        response = self._client.put_json(f"{self.KERBEROS_KEYTAB}/{keytab_id}", data.data)
         response.success = response.status_code == 200
 
         return response
+
+
+class Kerberos11030(Kerberos):
+
+    KERBEROS_CONFIG = ISAM_KERBEROS_CONFIG
+    KERBEROS_KEYTAB = ISAM_KERBEROS_KEYTAB
+
+    def __init__(self, base_url, username, password):
+        super(Kerberos11030, self).__init__(base_url, username, password)

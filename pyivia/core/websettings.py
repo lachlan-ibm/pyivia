@@ -12,7 +12,7 @@ from .web.clientcertmapping import ClientCertMapping
 from .web.junctionmapping import JunctionMapping
 from .web.urlmapping import URLMapping
 from .web.usermapping import UserMapping
-from .web.kerberos import Kerberos
+from .web.kerberos import Kerberos, Kerberos11030
 from .web.passwordstrength import PasswordStrength
 from .web.rsa import RSA
 from .web.api_access_control import APIAccessControl
@@ -206,6 +206,7 @@ class WebSettings11030(WebSettings11020):
 
     def __init__(self, base_url, username, password):
         super(WebSettings11030, self).__init__(base_url, username, password)
+        self.kerberos = Kerberos11030(base_url, username, password)
 
 class WebSettings11040(WebSettings11030):
 
