@@ -230,7 +230,7 @@ class SSLCertificates(object):
             Success can be checked by examining the response.success boolean attribute
         """
 
-        response = self._client.delete(f"{SSL_CERTIFICATES}/{kdb_id}/signer_cert/{label}")
+        response = self._client.delete_json(f"{SSL_CERTIFICATES}/{kdb_id}/signer_cert/{label}")
         response.success = response.status_code == 200
         
         return response

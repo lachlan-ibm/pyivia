@@ -273,7 +273,7 @@ class RemoteSyslog11020(RemoteSyslog):
 
         data = DataObject()
         data.add_value_string("server", server)
-        data.add_value_string("port", port)
+        data.add_value("port", port)
         data.add_value_boolean("debug", debug)
         data.add_value_string("protocol", protocol)
         data.add_value_string("format", format)
