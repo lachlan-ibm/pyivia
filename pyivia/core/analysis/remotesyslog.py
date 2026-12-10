@@ -281,10 +281,10 @@ class RemoteSyslog11020(RemoteSyslog):
         data.add_value_string("ca_certificate", ca_certificate)
         data.add_value_string("client_certificate", client_certificate)
         data.add_value_string("permitted_peers", permitted_peers)
-        data.add_value_string("sources", sources)
+        data.add_value_not_empty("sources", sources)
 
         endpoint = f"{REMOTE_SYS_LOGS}/{uuid}"
         response = self._client.put_json(endpoint, data=data.data)
-        response.success = response.status_code == 204
+        response.success = response.status_code == 200
 
         return response
