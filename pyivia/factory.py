@@ -25,6 +25,7 @@ VERSIONS = {
     "IBM Verify Identity Access 11.0.1.0": "11010",
     "IBM Verify Identity Access 11.0.0.0": "11000",
     "IBM Security Verify Access 11.0.0.0": "11000",
+    "IBM Security Verify Access 10.0.9.5": "11000",
     "IBM Security Verify Access 10.0.9.4": "11000",
     "IBM Security Verify Access 10.0.9.3": "11000",
     "IBM Security Verify Access 10.0.9.2": "11000",
