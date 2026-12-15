@@ -11,6 +11,7 @@ quick and easy way to construct configuration scripts for appliances.
 - IBM Verify Identity Access 11.0.2.0
 - IBM Verify Identity Access 11.0.1.0
 - IBM Verify Identity Access 11.0.0.0
+- IBM Security Verify Access 10.0.9.5
 - IBM Security Verify Access 10.0.9.4
 - IBM Security Verify Access 10.0.9.3
 - IBM Security Verify Access 10.0.9.2
