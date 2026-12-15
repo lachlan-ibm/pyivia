@@ -1,5 +1,6 @@
 import logging
 
+from pyivia.util.model import DataObject
 from pyivia.util.model import Response
 from pyivia.util.restclient import RESTClient
 
@@ -14,6 +15,26 @@ class Snapshot(object):
     def __init__(self, base_url, username, password):
         super(Snapshot, self).__init__()
         self._client = RESTClient(base_url, username, password)
+
+    def create(self, comment=None):
+        '''
+        Create a new configuration snapshot for the IVIA deployment.
+
+        Args:
+            comment (:obj:`str`): Description of the snapshot.
+        
+        Returns:
+            :obj:`~requests.Response`: The response from verify identity access. 
+
+            Success can be checked by examining the response.success boolean attribute
+
+        '''
+        data = DataObject()
+        data.add_value_string("comment", comment)
+        response = self._client.post_json(SNAPSHOT, data=data.data)
+        response.success = response.status_code == 200
+
+        return response
 
 
     def upload(self, snapshot):
